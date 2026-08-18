@@ -1,0 +1,544 @@
+@import "tailwindcss";
+
+/* =====================================================
+   GLOBAL
+===================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #fafafa;
+  color: #171717;
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  overflow-x: hidden;
+}
+
+/* Remove ugly scrollbar */
+
+* {
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
+/* =====================================================
+   APP CONTAINER
+===================================================== */
+
+.container-app {
+  width: min(100% - 32px, 1180px);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Desktop */
+
+@media (min-width: 640px) {
+  .container-app {
+    width: min(100% - 48px, 1180px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-app {
+    width: min(100% - 64px, 1180px);
+  }
+}
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible {
+  outline: 2px solid #ff5a36;
+  outline-offset: 2px;
+}
+
+/* =====================================================
+   INPUTS
+===================================================== */
+
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #a3a3a3;
+}
+
+/* =====================================================
+   IMAGES
+===================================================== */
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* =====================================================
+   SMOOTH TRANSITIONS
+===================================================== */
+
+a,
+button,
+input,
+select,
+textarea {
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* =====================================================
+   CARD HOVER
+===================================================== */
+
+.card-hover {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.07);
+}
+
+/* =====================================================
+   MOBILE CARD HOVER DISABLE
+===================================================== */
+
+@media (max-width: 639px) {
+  .card-hover:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+/* =====================================================
+   HORIZONTAL SCROLL AREAS
+===================================================== */
+
+.horizontal-scroll {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  padding-bottom: 4px;
+}
+
+/* =====================================================
+   MOBILE BOTTOM NAV SPACE
+===================================================== */
+
+@media (max-width: 767px) {
+  main {
+    padding-bottom: 92px;
+  }
+}
+
+/* =====================================================
+   DESKTOP
+===================================================== */
+
+@media (min-width: 768px) {
+  main {
+    padding-bottom: 24px;
+  }
+}
+
+/* =====================================================
+   HOME HERO
+===================================================== */
+
+.home-hero {
+  overflow: hidden;
+  border-radius: 28px;
+  background: #fff0e9;
+}
+
+/* =====================================================
+   MOBILE HERO ALIGNMENT
+===================================================== */
+
+@media (max-width: 639px) {
+  .home-hero {
+    border-radius: 24px;
+  }
+}
+
+/* =====================================================
+   CATEGORY CARDS
+===================================================== */
+
+.category-card {
+  width: 96px;
+  min-width: 96px;
+  border-radius: 18px;
+  background: white;
+  border: 1px solid #f0f0f0;
+  padding: 12px;
+  text-align: center;
+}
+
+.category-card-image {
+  width: 56px;
+  height: 56px;
+  margin: auto;
+  border-radius: 16px;
+  background: #fff5ef;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =====================================================
+   FOOD LIST
+===================================================== */
+
+.food-list {
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid #f0f0f0;
+  background: white;
+}
+
+/* =====================================================
+   RESTAURANT GRID
+===================================================== */
+
+.restaurant-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .restaurant-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .restaurant-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* =====================================================
+   DINE OUT
+===================================================== */
+
+.dine-out-card {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 22px;
+  background: linear-gradient(
+    135deg,
+    #171717,
+    #292929
+  );
+}
+
+/* =====================================================
+   NAVBAR FIXED
+===================================================== */
+
+.navbar-fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid #eeeeee;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* =====================================================
+   NAVBAR SPACING
+===================================================== */
+
+.navbar-spacer {
+  height: 72px;
+}
+
+@media (max-width: 767px) {
+  .navbar-spacer {
+    height: 64px;
+  }
+}
+
+/* =====================================================
+   MOBILE BOTTOM NAV
+===================================================== */
+
+.mobile-bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+
+  width: 100%;
+
+  background: rgba(255, 255, 255, 0.98);
+  border-top: 1px solid #eeeeee;
+
+  padding:
+    8px
+    8px
+    calc(8px + env(safe-area-inset-bottom));
+
+  box-shadow:
+    0 -4px 20px rgba(0, 0, 0, 0.05);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* =====================================================
+   MOBILE NAV ITEMS
+===================================================== */
+
+.mobile-bottom-nav-item {
+  min-width: 56px;
+  min-height: 48px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 3px;
+
+  border-radius: 14px;
+
+  color: #a3a3a3;
+
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.mobile-bottom-nav-item.active {
+  color: #ff5a36;
+}
+
+.mobile-bottom-nav-item.active .mobile-nav-icon {
+  background: #fff0e9;
+}
+
+.mobile-nav-icon {
+  width: 34px;
+  height: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 14px;
+}
+
+/* =====================================================
+   MOBILE ONLY
+===================================================== */
+
+@media (max-width: 767px) {
+  .desktop-only {
+    display: none !important;
+  }
+}
+
+/* =====================================================
+   DESKTOP ONLY
+===================================================== */
+
+@media (min-width: 768px) {
+  .mobile-only {
+    display: none !important;
+  }
+}
+
+/* =====================================================
+   MOBILE CONTENT WIDTH
+===================================================== */
+
+@media (max-width: 639px) {
+  .container-app {
+    width: calc(100% - 32px);
+  }
+}
+
+/* =====================================================
+   MOBILE SECTION SPACING
+===================================================== */
+
+@media (max-width: 639px) {
+  section + section {
+    margin-top: 24px;
+  }
+}
+
+/* =====================================================
+   MOBILE TYPOGRAPHY
+===================================================== */
+
+@media (max-width: 639px) {
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+  }
+}
+
+/* =====================================================
+   MOBILE SEARCH
+===================================================== */
+
+@media (max-width: 639px) {
+  input[type="text"],
+  input[type="search"] {
+    font-size: 14px;
+  }
+}
+
+/* =====================================================
+   MOBILE FOOD CARD
+===================================================== */
+
+@media (max-width: 639px) {
+  .food-list article {
+    gap: 12px;
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+
+  .food-list article img {
+    width: 112px;
+    height: 96px;
+    border-radius: 14px;
+    object-fit: cover;
+  }
+}
+
+/* =====================================================
+   MOBILE RESTAURANT CARD
+===================================================== */
+
+@media (max-width: 639px) {
+  .restaurant-card {
+    border-radius: 18px;
+  }
+}
+
+/* =====================================================
+   MOBILE DINE OUT
+===================================================== */
+
+@media (max-width: 639px) {
+  .dine-out-card {
+    border-radius: 20px;
+  }
+}
+
+/* =====================================================
+   TOUCH FEEDBACK
+===================================================== */
+
+@media (hover: none) {
+  button:active {
+    transform: scale(0.97);
+  }
+}
+
+/* =====================================================
+   SAFE AREA
+===================================================== */
+
+@supports (padding: max(0px)) {
+  .mobile-bottom-nav {
+    padding-bottom:
+      max(8px, env(safe-area-inset-bottom));
+  }
+}
+
+/* =====================================================
+   PAGE TRANSITION
+===================================================== */
+
+.page-content {
+  animation: pageFade 0.25s ease;
+}
+
+@keyframes pageFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================================
+   NO HORIZONTAL OVERFLOW
+===================================================== */
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* =====================================================
+   SELECTION
+===================================================== */
+
+::selection {
+  background: #ff5a36;
+  color: white;
+}
